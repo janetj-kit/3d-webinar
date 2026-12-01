@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Bites Canteen</title>
+<style>
+  :root {
+    --bg: #fff8f6;
+    --surface: #fff1ec;
+    --accent-soft: #ffe2d9;
+    --primary: #a33900;
+    --primary-2: #cc4900;
+    --text: #2b160e;
+    --muted: #5a4138;
+    --green: #006e2d;
+    --green-soft: #7cf994;
+    --white: #ffffff;
+    --shadow-card: 0 4px 16px -2px rgba(45, 24, 16, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  button, input, textarea { font: inherit; }
+
+  .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+  .section { padding: 64px 0; position: relative; overflow: hidden; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; font-weight: 600; font-size: 12px; letter-spacing: .24px; padding: 6px 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; cursor: pointer; border-radius: 999px; font-weight: 600; font-size: 14px; letter-spacing: .14px; padding: 14px 28px; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 8px 20px -4px rgba(163, 57, 0, .35); }
+  .btn-light { background: var(--white); color: var(--primary); box-shadow: var(--shadow-card); }
+  .btn-soft { background: var(--accent-soft); color: var(--text); }
+  .btn-add { background: var(--primary); color: var(--white); padding: 8px 16px; font-size: 12px; letter-spacing: .24px; }
+
+  /* Placeholder for photos (drop the real image into the img-slot or replace the block with <img>) */
+  .ph { position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #ffe9e2, #ffd2bd); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; font-weight: 600; text-align: center; padding: 8px; }
+  .ph-dark { background: linear-gradient(135deg, #c98a6e, #7a3a20); color: #fff; }
+
+  /* ---------- HERO ---------- */
+  .hero { padding-top: 104px; padding-bottom: 64px; }
+  .orb { position: absolute; border-radius: 9999px; filter: blur(64px); pointer-events: none; }
+  .hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center; position: relative; }
+  .hero-left { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 16px; }
+  .welcome-pill { background: var(--accent-soft); color: var(--primary); box-shadow: 0 1px 1px rgba(0,0,0,.05); align-self: flex-start; }
+  .hero h1 { font-size: 64px; line-height: 72px; font-weight: 800; letter-spacing: -1.6px; color: var(--text); }
+  .hero h1 span { color: var(--primary); }
+  .hero-copy { max-width: 576px; color: var(--muted); font-size: 18px; line-height: 28px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 4px; }
+  .perks { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 16px; }
+  .perk-chip { background: rgba(124,249,148,.3); color: var(--green); font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center; }
+  .perk-plain { color: var(--muted); font-size: 12px; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+  .hero-right { grid-column: 7 / span 6; position: relative; }
+  .hero-card { background: var(--surface); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 48px -8px rgba(45,24,16,.15); position: relative; }
+  .hero-card .ph { height: 460px; }
+  .badge-float { position: absolute; background: rgba(255,248,246,.95); backdrop-filter: blur(12px); border-radius: 16px; display: flex; align-items: center; gap: 10px; padding: 8px 16px; box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1); }
+  .badge-float .ic { width: 32px; height: 32px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; }
+  .badge-float .t1 { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .33px; }
+  .badge-float .t2 { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: .14px; }
+  .badge-top { left: 20px; top: 20px; }
+  .badge-bottom { right: 20px; bottom: 20px; }
+  .joined { position: absolute; left: -20px; bottom: -20px; background: var(--accent-soft); padding: 12px 20px; border-radius: 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1); }
+  .avatars { display: flex; }
+  .avatars .av { width: 28px; height: 28px; border-radius: 999px; border: 2px solid var(--accent-soft); margin-right: -8px; background: linear-gradient(135deg, #e7a98b, #a33900); }
+  .avatars .av:nth-child(2) { background: linear-gradient(135deg, #f0c09e, #cc4900); }
+  .avatars .av:nth-child(3) { background: linear-gradient(135deg, #d98b66, #7a3a20); }
+  .joined-text { font-size: 11px; font-weight: 600; color: var(--text); letter-spacing: .33px; }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .s-header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; max-width: 672px; margin: 0 auto; }
+  .eyebrow { background: rgba(163,57,0,.1); color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; padding: 4px 14px; border-radius: 999px; }
+  .s-title { font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -.8px; color: var(--text); }
+  .s-sub { color: var(--muted); font-size: 16px; line-height: 24px; }
+
+  /* ---------- MENU ---------- */
+  .menu-wrap { display: flex; flex-direction: column; gap: 24px; align-items: center; max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  .filter-btn { background: var(--surface); color: var(--muted); border: none; cursor: pointer; font-weight: 600; font-size: 14px; letter-spacing: .14px; padding: 10px 20px; border-radius: 999px; }
+  .filter-btn.active { background: var(--primary); color: var(--white); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; padding-top: 16px; }
+  .dish { background: var(--bg); border-radius: 24px; overflow: hidden; box-shadow: 0 4px 16px -2px rgba(45,24,16,.05); display: flex; flex-direction: column; }
+  .dish-media { position: relative; height: 208px; background: #ffe9e2; }
+  .tag { position: absolute; backdrop-filter: blur(4px); background: rgba(255,248,246,.9); border-radius: 999px; font-size: 11px; font-weight: 700; padding: 4px 10px; display: inline-flex; align-items: center; gap: 6px; }
+  .tag.tl { left: 12px; top: 12px; }
+  .tag.br { right: 12px; bottom: 12px; font-size: 12px; font-weight: 600; color: var(--text); }
+  .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--green); display: inline-block; }
+  .dish-body { padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; flex: 1; }
+  .dish-name { font-size: 18px; font-weight: 700; line-height: 28px; color: var(--text); }
+  .dish-desc { font-size: 14px; line-height: 20px; color: var(--muted); margin-top: 6px; }
+  .dish-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; }
+  .price { font-size: 28px; font-weight: 700; color: var(--primary); letter-spacing: -.28px; }
+  .menu-cta { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; padding-top: 16px; }
+  .btn-pay { background: #1f6feb; color: #fff; box-shadow: 0 8px 20px -4px rgba(31,111,235,.35); }
+
+  /* ---------- SPECIALS ---------- */
+  .specials-bg { background: var(--accent-soft); }
+  .orb-a { background: rgba(255,182,144,.3); width: 320px; height: 320px; right: -80px; bottom: -80px; }
+  .orb-b { background: rgba(163,57,0,.1); width: 288px; height: 288px; left: -80px; top: 0; }
+  .specials-inner { display: flex; flex-direction: column; gap: 40px; align-items: center; max-width: 1280px; margin: 0 auto; padding: 0 48px; position: relative; }
+  .special-pill { background: var(--accent-soft); }
+  .special-head { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; max-width: 768px; margin: 0 auto; }
+  .special-badge { background: #cc4900; color: #fffbff; font-size: 12px; font-weight: 600; letter-spacing: .24px; padding: 6px 16px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center; }
+  .specials-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; width: 100%; align-items: start; }
+  .special { background: var(--bg); border-radius: 24px; overflow: hidden; box-shadow: 0 4px 20px -2px rgba(45,24,16,.06); display: flex; flex-direction: column; justify-content: space-between; }
+  .special-media { position: relative; height: 176px; background: #ffe2d9; }
+  .save-chip { position: absolute; right: 10px; top: 10px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: .33px; }
+  .special-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .special-foot { display: flex; flex-direction: column; gap: 8px; padding: 0 16px 16px; }
+  .special-price { display: flex; align-items: baseline; gap: 8px; }
+  .special-price .now { font-size: 20px; font-weight: 700; color: var(--primary); }
+  .special-price .was { font-size: 14px; color: var(--muted); text-decoration: line-through; }
+  .btn-special { background: var(--primary); color: #fff; width: 100%; padding: 10px 16px; font-size: 12px; letter-spacing: .24px; border-radius: 999px; border: none; cursor: pointer; font-weight: 600; }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-head .pill-green { background: rgba(124,249,148,.4); color: var(--green); }
+  .reviews-cards { display: flex; gap: 24px; align-items: stretch; width: 100%; }
+  .review { background: var(--white); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 26px; flex: 1; box-shadow: 0 4px 20px -2px rgba(45,24,16,.06); }
+  .review-top { display: flex; gap: 8px; align-items: center; }
+  .review-avatar { width: 56px; height: 56px; border-radius: 999px; flex-shrink: 0; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .review-name { font-size: 20px; font-weight: 700; color: var(--text); line-height: 25px; }
+  .review-meta { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .24px; }
+  .stars { color: #f5a623; font-size: 13px; letter-spacing: 2px; padding-top: 4px; }
+  .review-quote { font-style: italic; font-size: 16px; line-height: 26px; color: var(--text); }
+  .review-foot { border-top: 1px solid var(--accent-soft); padding-top: 12px; margin-top: auto; }
+  .review-tag { background: var(--accent-soft); color: var(--primary); font-size: 11px; font-weight: 600; letter-spacing: .33px; padding: 4px 12px; border-radius: 999px; display: inline-block; }
+  .stats { background: var(--surface); border-radius: 24px; padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.05); width: 100%; display: flex; text-align: center; }
+  .stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .stat + .stat { border-left: 1px solid rgba(226,191,178,.3); }
+  .stat .num { font-size: 32px; font-weight: 800; line-height: 40px; }
+  .stat .lbl { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .24px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-inner { display: flex; flex-direction: column; gap: 40px; align-items: center; max-width: 1280px; margin: 0 auto; padding: 0 48px; width: 100%; }
+  .contact-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 40px; width: 100%; align-items: start; }
+  .contact-left { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
+  .contact-right { grid-column: 7 / span 6; }
+  .info-card { background: var(--bg); border-radius: 24px; padding: 24px; box-shadow: 0 1px 1px rgba(0,0,0,.05); display: flex; flex-direction: column; gap: 16px; }
+  .info-row { display: flex; gap: 16px; align-items: flex-start; }
+  .info-ic { width: 40px; height: 40px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-size: 16px; }
+  .info-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .55px; text-transform: uppercase; }
+  .info-value { font-size: 16px; font-weight: 600; color: var(--text); line-height: 24px; }
+  .info-sub { font-size: 14px; color: var(--muted); line-height: 20px; }
+  .hours-card { background: var(--bg); border-radius: 24px; padding: 24px; box-shadow: 0 1px 1px rgba(0,0,0,.05); display: flex; flex-direction: column; gap: 8px; }
+  .hours-title { display: flex; gap: 8px; align-items: center; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .hour-row { background: var(--surface); padding: 12px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hour-left { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: 16px; color: var(--text); }
+  .hour-right { display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--text); }
+  .hour-dot { width: 10px; height: 10px; border-radius: 999px; }
+  .chip { font-size: 11px; font-weight: 700; letter-spacing: .33px; padding: 2px 10px; border-radius: 999px; }
+  .map-card { height: 224px; border-radius: 24px; overflow: hidden; position: relative; background: linear-gradient(135deg, #f5e3d9, #e8c9b6); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .map-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(67,43,34,.8), rgba(67,43,34,0)); display: flex; align-items: flex-end; justify-content: space-between; padding: 16px; gap: 12px; }
+  .map-overlay .sm { font-size: 11px; color: rgba(255,237,231,.8); font-weight: 700; letter-spacing: .33px; }
+  .map-overlay .lg { font-size: 20px; color: #ffede7; font-weight: 700; }
+  .dir-btn { background: var(--bg); color: var(--text); font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: none; cursor: pointer; white-space: nowrap; }
+
+  .form-card { background: var(--bg); border-radius: 24px; padding: 40px; box-shadow: 0 1px 1px rgba(0,0,0,.05); display: flex; flex-direction: column; gap: 16px; }
+  .form-head { display: flex; flex-direction: column; gap: 4px; }
+  .form-title { font-size: 28px; font-weight: 700; letter-spacing: -.28px; color: var(--text); line-height: 36px; }
+  .form-sub { font-size: 14px; color: var(--muted); line-height: 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 600; letter-spacing: .24px; color: var(--text); }
+  .field input { background: var(--surface); border: 1px solid transparent; border-radius: 16px; padding: 13px 16px; font-size: 16px; color: var(--text); outline: none; transition: border-color .15s ease, background .15s ease; }
+  .field input::placeholder { color: rgba(90,65,56,.5); }
+  .field input:focus { border-color: var(--primary); background: #fff; }
+  .btn-submit { background: var(--primary); color: #fff; width: 100%; padding: 14px 24px; box-shadow: 0 4px 16px -2px rgba(163,57,0,.3); border: none; cursor: pointer; border-radius: 999px; font-weight: 600; font-size: 14px; letter-spacing: .14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-submit:disabled { opacity: .6; cursor: wait; }
+  .form-msg { font-size: 14px; font-weight: 600; min-height: 20px; }
+  .form-msg.ok { color: var(--green); }
+  .form-msg.err { color: #ba1a1a; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1100px) {
+    .specials-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .hero h1 { font-size: 52px; line-height: 60px; }
+  }
+  @media (max-width: 900px) {
+    .container, .menu-wrap, .specials-inner, .contact-inner { padding: 0 20px; }
+    .hero { padding-top: 88px; }
+    .hero-left, .hero-right, .contact-left, .contact-right { grid-column: 1 / -1; }
+    .hero-right { margin-top: 24px; }
+    .hero-card .ph { height: 340px; }
+    .s-title { font-size: 32px; line-height: 40px; }
+    .hero h1 { font-size: 44px; line-height: 52px; }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .reviews-cards { flex-direction: column; }
+    .form-card { padding: 28px; }
+  }
+  @media (max-width: 600px) {
+    .section { padding: 48px 0; }
+    .hero h1 { font-size: 36px; line-height: 44px; letter-spacing: -1px; }
+    .hero-copy { font-size: 16px; line-height: 24px; }
+    .grid-3, .specials-grid { grid-template-columns: 1fr; }
+    .stats { flex-direction: column; gap: 16px; }
+    .stat + .stat { border-left: none; border-top: 1px solid rgba(226,191,178,.3); padding-top: 16px; }
+    .joined { left: 12px; }
+    .badge-top { left: 12px; top: 12px; }
+    .badge-bottom { right: 12px; bottom: 12px; }
+    .hero-card .ph { height: 260px; }
+    .contact-left { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO (Figma 1:5) ============ -->
+<section class="section hero">
+  <div class="orb" style="background: rgba(163,57,0,.1); width:384px; height:384px; left:-128px; top:-128px;"></div>
+  <div class="orb" style="background: rgba(255,219,202,.4); width:448px; height:448px; right:-160px; top:60%;"></div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <span class="pill welcome-pill">Welcome to Campus Bites Canteen</span>
+        <h1>A Little Break,<br><span>A Lot of</span><br><span>Happiness!</span></h1>
+        <p class="hero-copy">Good food, great friends, and unforgettable campus memories. Your favourite college canteen is always ready to serve you something delicious.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#menu">Explore Our Menu &rarr;</a>
+          <a class="btn btn-light" href="#specials">Today's Special</a>
+        </div>
+        <div class="perks">
+          <span class="perk-chip">&#127891; Student ID Discount: 10% Off</span>
+          <span class="perk-plain">&#9201; Average pickup: 7 mins</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <!-- Replace with: <img src="students-canteen.jpg" alt="Students enjoying a meal together at the college canteen"> -->
+          <div class="ph">Students enjoying a meal together at the college canteen</div>
+          <div class="badge-float badge-top">
+            <div class="ic" style="background:#cc4900;">&#10024;</div>
+            <div><div class="t1">Fresh Everyday</div><div class="t2">100% Cooked Fresh</div></div>
+          </div>
+          <div class="badge-float badge-bottom">
+            <div class="ic" style="background:#7ffc97; color:#2b160e;">&#8377;</div>
+            <div><div class="t1">Pocket-Friendly</div><div class="t2" style="color:var(--primary);">Meals from &#8377;30</div></div>
+          </div>
+        </div>
+        <div class="joined">
+          <div class="avatars"><div class="av"></div><div class="av"></div><div class="av"></div></div>
+          <span class="joined-text">Joined by 800+ foodies today</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU (Figma 1:78) ============ -->
+<section class="section" id="menu" style="background:#fff; padding-top:64px;">
+  <div class="menu-wrap">
+    <div class="s-header">
+      <span class="eyebrow">Fresh from our kitchen</span>
+      <h2 class="s-title">Something Delicious for Everyone!</h2>
+      <p class="s-sub">From a quick morning breakfast to your evening snack cravings, we've got something to make your day better. Freshly prepared, pocket-friendly, and full of flavour!</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="breakfast">Breakfast</button>
+      <button class="filter-btn" data-filter="lunch">Lunch</button>
+      <button class="filter-btn" data-filter="snacks">Snacks</button>
+      <button class="filter-btn" data-filter="beverages">Beverages</button>
+    </div>
+
+    <div class="grid-3" id="menuGrid">
+      <article class="dish" data-cat="breakfast">
+        <div class="dish-media">
+          <div class="ph">Steaming Idli &amp; Vada Combo</div>
+          <span class="tag tl"><span class="dot"></span><span style="color:var(--green)">Pure Veg</span></span>
+          <span class="tag br">Breakfast Pick</span>
+        </div>
+        <div class="dish-body">
+          <div>
+            <div class="dish-name">Steaming Idli &amp; Vada Combo</div>
+            <div class="dish-desc">Crispy medu vada with soft steamed idlis, fresh coconut chutney &amp; hot sambar.</div>
+          </div>
+          <div class="dish-foot"><span class="price">&#8377;45</span><button class="btn btn-add">Add</button></div>
+        </div>
+      </article>
+
+      <article class="dish" data-cat="lunch">
+        <div class="dish-media">
+          <div class="ph">Aromatic Veg Fried Rice</div>
+          <span class="tag tl"><span class="dot"></span><span style="color:var(--green)">Pure Veg</span></span>
+          <span class="tag br">Chef Wok Special</span>
+        </div>
+        <div class="dish-body">
+          <div>
+            <div class="dish-name">Veg Fried Rice</div>
+            <div class="dish-desc">Wok-tossed aromatic rice with fresh veggies &amp; spring onions.</div>
+          </div>
+          <div class="dish-foot"><span class="price">&#8377;70</span><button class="btn btn-add">Add</button></div>
+        </div>
+      </article>
+
+      <article class="dish" data-cat="snacks">
+        <div class="dish-media">
+          <div class="ph">Crispy Golden Samosas</div>
+          <span class="tag tl"><span class="dot"></span><span style="color:var(--green)">Pure Veg</span></span>
+          <span class="tag br">Bestseller</span>
+        </div>
+        <div class="dish-body">
+          <div>
+            <div class="dish-name">Crispy Samosas (2 pcs)</div>
+            <div class="dish-desc">Golden pastry stuffed with spiced potatoes, mint &amp; tamarind dips.</div>
+          </div>
+          <div class="dish-foot"><span class="price">&#8377;25</span><button class="btn btn-add">Add</button></div>
+        </div>
+      </article>
+
+      <article class="dish" data-cat="snacks">
+        <div class="dish-media">
+          <div class="ph">Paneer Kathi Roll</div>
+          <span class="tag tl"><span class="dot"></span><span style="color:var(--green)">Pure Veg</span></span>
+          <span class="tag br">Student Favorite</span>
+        </div>
+        <div class="dish-body">
+          <div>
+            <div class="dish-name">Paneer Kathi Roll</div>
+            <div class="dish-desc">Warm flaky paratha loaded with spiced cottage cheese &amp; mint drizzle.</div>
+          </div>
+          <div class="dish-foot"><span class="price">&#8377;60</span><button class="btn btn-add">Add</button></div>
+        </div>
+      </article>
+
+      <article class="dish" data-cat="beverages">
+        <div class="dish-media">
+          <div class="ph">Chilled Fresh Lime Soda</div>
+          <span class="tag tl"><span class="dot"></span><span style="color:var(--green)">Chilled</span></span>
+          <span class="tag br">Cooler</span>
+        </div>
+        <div class="dish-body">
+          <div>
+            <div class="dish-name">Chilled Fresh Lime Soda</div>
+            <div class="dish-desc">Zesty refreshing cooler with crushed mint &amp; ice.</div>
+          </div>
+          <div class="dish-foot"><span class="price">&#8377;25</span><button class="btn btn-add">Add</button></div>
+        </div>
+      </article>
+
+      <article class="dish" data-cat="breakfast">
+        <div class="dish-media">
+          <div class="ph">Crisp Masala Dosa</div>
+          <span class="tag tl"><span class="dot"></span><span style="color:var(--green)">Pure Veg</span></span>
+          <span class="tag br">Morning Hit</span>
+        </div>
+        <div class="dish-body">
+          <div>
+            <div class="dish-name">Masala Dosa</div>
+            <div class="dish-desc">Thin crispy crepe with spiced potato filling &amp; sambar.</div>
+          </div>
+          <div class="dish-foot"><span class="price">&#8377;55</span><button class="btn btn-add">Add</button></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="menu-cta">
+      <a class="btn btn-primary" href="#">View Full Menu &rarr;</a>
+      <a class="btn btn-soft" href="#">Download PDF Menu</a>
+      <a class="btn btn-pay" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">&#128179; Pay Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TODAY'S SPECIAL (Figma 1:253) ============ -->
+<section class="section specials-bg" id="specials">
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="specials-inner">
+    <div class="special-head">
+      <span class="special-badge">Chef's Recommendation &bull; Limited Daily Quantity &bull; Freshly Made</span>
+      <h2 class="s-title" style="font-size:40px;">Today's Special &ndash; Made Fresh, Just for You!</h2>
+      <p class="s-sub">Every day deserves something special! Check out what's cooking today and treat yourself to a little happiness without spending too much.</p>
+    </div>
+
+    <div class="specials-grid">
+      <div class="special">
+        <div>
+          <div class="special-media">
+            <div class="ph">Masala Dosa</div>
+            <span class="save-chip">Save &#8377;10</span>
+          </div>
+          <div class="special-body">
+            <div class="dish-name">Masala Dosa</div>
+            <div class="dish-desc">Golden crisp crepe with aromatic spiced potato masala, coconut chutney &amp; piping hot sambar.</div>
+          </div>
+        </div>
+        <div class="special-foot">
+          <div class="special-price"><span class="now">&#8377;50</span><span class="was">&#8377;60</span></div>
+          <button class="btn-special">Grab Today's Special &rarr;</button>
+        </div>
+      </div>
+
+      <div class="special">
+        <div>
+          <div class="special-media">
+            <div class="ph">Veg Fried Rice Special</div>
+            <span class="save-chip">Save &#8377;10</span>
+          </div>
+          <div class="special-body">
+            <div class="dish-name">Veg Fried Rice</div>
+            <div class="dish-desc">Aromatic wok-tossed basmati rice packed with crunchy colourful farm-fresh vegetables.</div>
+          </div>
+        </div>
+        <div class="special-foot">
+          <div class="special-price"><span class="now">&#8377;65</span><span class="was">&#8377;75</span></div>
+          <button class="btn-special">Grab Today's Special &rarr;</button>
+        </div>
+      </div>
+
+      <div class="special">
+        <div>
+          <div class="special-media">
+            <div class="ph">Crispy Samosa Plate</div>
+            <span class="save-chip">Save &#8377;10</span>
+          </div>
+          <div class="special-body">
+            <div class="dish-name">Crispy Samosa Plate</div>
+            <div class="dish-desc">Double crispy pastry triangles filled with seasoned potatoes &amp; sweet-spicy chutneys.</div>
+          </div>
+        </div>
+        <div class="special-foot">
+          <div class="special-price"><span class="now">&#8377;20</span><span class="was">&#8377;30</span></div>
+          <button class="btn-special">Grab Today's Special &rarr;</button>
+        </div>
+      </div>
+
+      <div class="special">
+        <div>
+          <div class="special-media">
+            <div class="ph">Fresh Lime Juice</div>
+            <span class="save-chip">Save &#8377;5</span>
+          </div>
+          <div class="special-body">
+            <div class="dish-name">Fresh Lime Juice</div>
+            <div class="dish-desc">Instant refresher squeezed to order with fresh mint sprigs and sparkling soda or sweet water.</div>
+          </div>
+        </div>
+        <div class="special-foot">
+          <div class="special-price"><span class="now">&#8377;20</span><span class="was">&#8377;25</span></div>
+          <button class="btn-special">Grab Today's Special &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUDENT VOICES (Figma 1:349) ============ -->
+<section class="section" style="background:#fff8f6;">
+  <div class="container">
+    <div class="s-header" style="margin-bottom:40px;">
+      <span class="eyebrow" style="background:rgba(124,249,148,.4); color:var(--green);">Student Voices</span>
+      <h2 class="s-title">Don't Just Take Our Word for It!</h2>
+      <p class="s-sub">The best part of our canteen isn't just the food; it's the smiles, laughter, and memories made around every table. Here's what our students have to say!</p>
+      <p style="font-size:11px; color:rgba(90,65,56,.8); font-weight:700; letter-spacing:.33px; padding-top:4px;">&#11088; Sample Testimonials (Real campus reviews coming soon!)</p>
+    </div>
+
+    <div class="reviews-cards">
+      <div class="review">
+        <div>
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#e7a98b,#a33900);"></div>
+            <div>
+              <div class="review-name">Priya Sharma</div>
+              <div class="review-meta">Computer Science, 3rd Year</div>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            </div>
+          </div>
+          <p class="review-quote" style="margin-top:16px;">"The perfect place to relax with friends between classes. The food is tasty and affordable!"</p>
+        </div>
+        <div class="review-foot"><span class="review-tag">&#10084;&#65039; Masala Dosa</span></div>
+      </div>
+
+      <div class="review">
+        <div>
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#f0c09e,#cc4900);"></div>
+            <div>
+              <div class="review-name">Rohan Mehta</div>
+              <div class="review-meta">Mechanical Engg, 2nd Year</div>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            </div>
+          </div>
+          <p class="review-quote" style="margin-top:16px;">"My favourite spot on campus! The snacks and tea are always worth the wait."</p>
+        </div>
+        <div class="review-foot"><span class="review-tag">&#10084;&#65039; Cutting Chai &amp; Samosa</span></div>
+      </div>
+
+      <div class="review">
+        <div>
+          <div class="review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#d98b66,#7a3a20);"></div>
+            <div>
+              <div class="review-name">Ananya Patel</div>
+              <div class="review-meta">Economics &amp; Media, Final Year</div>
+              <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            </div>
+          </div>
+          <p class="review-quote" style="margin-top:16px;">"Good food, friendly service, and a great atmosphere. Love this place!"</p>
+        </div>
+        <div class="review-foot"><span class="review-tag">&#10084;&#65039; Veg Fried Rice</span></div>
+      </div>
+    </div>
+
+    <div class="stats" style="margin-top:24px;">
+      <div class="stat"><div class="num" style="color:var(--primary);">1,200+</div><div class="lbl">Daily Meals Served</div></div>
+      <div class="stat"><div class="num" style="color:var(--green);">4.8 / 5</div><div class="lbl">Campus Satisfaction</div></div>
+      <div class="stat"><div class="num" style="color:#994100;">15 Min</div><div class="lbl">Max Peak Wait Time</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT + FORM (Figma 1:453) ============ -->
+<section class="section" id="contact" style="background:var(--surface); padding-bottom:96px;">
+  <div class="contact-inner">
+    <div class="s-header">
+      <span class="eyebrow">Get in touch</span>
+      <h2 class="s-title">Come Hungry, Leave Happy!</h2>
+      <p class="s-sub">Have a question, suggestion, or just want to say hello? We'd love to hear from you.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="info-card">
+          <div class="info-row">
+            <div class="info-ic" style="background:#cc4900;">&#128205;</div>
+            <div>
+              <div class="info-label">Location</div>
+              <div class="info-value">College Campus, Canteen Area</div>
+              <div class="info-sub">Near Central Library &amp; Student Quad</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-ic" style="background:#7cf994; color:#006e2d;">&#128222;</div>
+            <div>
+              <div class="info-label">Phone</div>
+              <div class="info-value">+91 98765 43210</div>
+              <div class="info-sub">Counter &amp; Order Inquiries</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-ic" style="background:#ffdbca; color:#a33900;">&#9993;</div>
+            <div>
+              <div class="info-label">Email</div>
+              <div class="info-value">canteen@campusbites.edu</div>
+              <div class="info-sub">Feedback, diet queries &amp; catering</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hours-card">
+          <div class="hours-title"><span>&#128339;</span> Opening Hours Timetable</div>
+          <div class="hour-row">
+            <div class="hour-left"><span class="hour-dot" style="background:#006e2d;"></span>Monday &ndash; Friday</div>
+            <div class="hour-right">8:00 AM &ndash; 5:00 PM <span class="chip" style="background:rgba(124,249,148,.4); color:#006e2d;">Open</span></div>
+          </div>
+          <div class="hour-row">
+            <div class="hour-left"><span class="hour-dot" style="background:#c05400;"></span>Saturday</div>
+            <div class="hour-right">8:00 AM &ndash; 2:00 PM <span class="chip" style="background:#ffdbca; color:#783200;">Half Day</span></div>
+          </div>
+          <div class="hour-row">
+            <div class="hour-left"><span class="hour-dot" style="background:#ba1a1a;"></span>Sunday</div>
+            <div class="hour-right" style="color:var(--muted);">Re-stocking &amp; Deep Clean <span class="chip" style="background:#ffdad6; color:#93000a;">Closed</span></div>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="ph" style="height:100%;">Campus map</div>
+          <div class="map-overlay">
+            <div>
+              <div class="sm">Campus Map Pin</div>
+              <div class="lg">Ground Floor, Student Quad</div>
+            </div>
+            <button class="dir-btn">&#8599; Get Directions</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <div class="form-card">
+          <div class="form-head">
+            <h3 class="form-title">Send Us a Note</h3>
+            <p class="form-sub">Have recipe suggestions or cafeteria feedback? Drop it directly into our chef's queue.</p>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div class="field">
+                <label for="name">Your Full Name</label>
+                <input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">Campus Email</label>
+                <input id="email" name="email" type="email" placeholder="student@university.edu" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required>
+              </div>
+              <button type="submit" class="btn-submit" id="submitBtn">Send Message &rarr;</button>
+              <div class="form-msg" id="formMsg" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ---------- Menu category filter ----------
+  (function () {
+    const buttons = document.querySelectorAll('#filters .filter-btn');
+    const cards = document.querySelectorAll('#menuGrid .dish');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(c => {
+          c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+        });
+      });
+    });
+  })();
+
+  // ---------- Form -> Google Sheets (Apps Script) ----------
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5dfkhYpY2R4fWatF1-1kCW7b2eiNLpblgM8g8rurcCzIDyBxMZkzsSef7kLUzeKSf/exec";
+
+  const form = document.getElementById('contactForm');
+  const msg = document.getElementById('formMsg');
+  const btn = document.getElementById('submitBtn');
+
+  function showSuccess() {
+    msg.className = 'form-msg ok';
+    msg.textContent = 'Thanks! Your message has been sent to our chef.';
+    form.reset();
+    btn.disabled = false;
+    btn.innerHTML = 'Send Message &rarr;';
+  }
+
+  function showError() {
+    msg.className = 'form-msg err';
+    msg.textContent = 'Something went wrong. Please try again.';
+    btn.disabled = false;
+    btn.innerHTML = 'Send Message &rarr;';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+
+    if (!name || !email || !phone) {
+      msg.className = 'form-msg err';
+      msg.textContent = 'Please fill in name, email and phone.';
+      return;
+    }
+
+    msg.className = 'form-msg';
+    msg.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+</script>
+</body>
+</html>
